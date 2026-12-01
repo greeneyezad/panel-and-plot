@@ -10,7 +10,6 @@ import {
 
 const TRIALS = 6000;
 const STORE_KEY = 'horizon.runs.v1';
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const TONE = { good: 'var(--mint)', warm: 'var(--amber)', bad: 'var(--coral)' };
 
 const $ = (id) => document.getElementById(id);
@@ -89,13 +88,13 @@ function formatDate(iso) {
   if (!iso) return '—';
   const [y, m, d] = iso.split('-').map(Number);
   if (!y || !m || !d) return '—';
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+  return `${y}年${m}月${d}日`;
 }
 
 function shortDate(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
 
 function encodePayload(obj) {
@@ -169,14 +168,14 @@ function setScenario(id, { keepTitle = false } = {}) {
 function syncTitle(force = false) {
   if (state.titleTouched && !force) return;
   const scenario = getScenario(state.scenarioId);
-  state.title = scenario.question(state.names[0] || 'Person A', state.names[1] || 'Person B', state.years);
+  state.title = scenario.question(state.names[0] || '人物 A', state.names[1] || '人物 B', state.years);
   els.title.value = state.title;
 }
 
 function updateEndHint() {
-  els.yearsOut.textContent = `${state.years} year${state.years === 1 ? '' : 's'}`;
+  els.yearsOut.textContent = `${state.years} 年`;
   els.years.style.setProperty('--pct', `${((state.years - 1) / 29) * 100}%`);
-  els.endHint.textContent = `Outcome checked ${formatDate(addYears(state.startDate, state.years))} — ${state.years} year${state.years === 1 ? '' : 's'} after ${formatDate(state.startDate)}.`;
+  els.endHint.textContent = `結果檢查日：${formatDate(addYears(state.startDate, state.years))} — 從 ${formatDate(state.startDate)} 起算 ${state.years} 年。`;
 }
 
 function syncForm() {
@@ -200,7 +199,7 @@ function applyPreset(name) {
   });
   renderFactors();
   toast(
-    name === 'strong' ? 'Dials set to a strong footing' : name === 'rocky' ? 'Dials set to a rocky patch' : 'Dials set to a mixed read'
+    name === 'strong' ? '旋鈕調到穩固的基礎' : name === 'rocky' ? '旋鈕調到動盪的一段' : '旋鈕調到混合的狀態'
   );
 }
 
@@ -268,8 +267,8 @@ function runWithBusy(options) {
   const label = els.run.querySelector('span');
   els.run.disabled = true;
   els.run.classList.add('is-busy');
-  label.textContent = `Simulating ${TRIALS.toLocaleString('en-US')} futures`;
-  els.runNote.textContent = 'Crunching months, drifting dials…';
+  label.textContent = `正在模擬 ${TRIALS.toLocaleString('en-US')} 種未來`;
+  els.runNote.textContent = '逐月推演，讓旋鈕漂移…';
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       try {
@@ -277,8 +276,8 @@ function runWithBusy(options) {
       } finally {
         els.run.disabled = false;
         els.run.classList.remove('is-busy');
-        label.textContent = 'Run the simulation';
-        els.runNote.textContent = `${TRIALS.toLocaleString('en-US')} futures · monthly steps`;
+        label.textContent = '開始模擬';
+        els.runNote.textContent = `${TRIALS.toLocaleString('en-US')} 種未來 · 逐月推演`;
       }
     });
   });
@@ -294,9 +293,9 @@ function showScreen(which) {
 function renderResults(run) {
   const scenario = getScenario(run.scenarioId);
   const verdict = verdictFor(run.result.prob);
-  els.resultEyebrow.textContent = `${scenario.label} · ${run.years}-year simulation`;
+  els.resultEyebrow.textContent = `${scenario.label} · ${run.years} 年模擬`;
   els.resultTitle.textContent = run.title || scenario.question(run.names[0], run.names[1], run.years);
-  els.resultMeta.textContent = `${formatDate(run.startDate)} → ${run.endLabel} · ${run.result.trials.toLocaleString('en-US')} futures · seed ${run.seed.toString(16)}`;
+  els.resultMeta.textContent = `${formatDate(run.startDate)} → ${run.endLabel} · ${run.result.trials.toLocaleString('en-US')} 種未來 · 種子 ${run.seed.toString(16)}`;
   renderVerdict(run, verdict);
   renderChart(run);
   renderSplit(run);
@@ -319,10 +318,10 @@ function renderVerdict(run, verdict) {
       <p class="verdict-line">${esc(verdict.line)}</p>
     </div>
     <div class="verdict-stats">
-      <div class="stat"><span class="stat-label">Futures that hold</span><span class="stat-value">${survivors.toLocaleString('en-US')}<i> / ${r.trials.toLocaleString('en-US')}</i></span></div>
-      <div class="stat"><span class="stat-label">Median split</span><span class="stat-value">${r.medianEndYear ? `year ${r.medianEndYear}` : 'past the horizon'}</span></div>
-      <div class="stat"><span class="stat-label">Roughest stretch</span><span class="stat-value">year ${r.riskYear}</span></div>
-      <p class="verdict-foot">${esc(run.names[0])} &amp; ${esc(run.names[1])} · ${esc(scenario.verb)} on ${esc(run.endLabel)}</p>
+      <div class="stat"><span class="stat-label">仍在一起的未來</span><span class="stat-value">${survivors.toLocaleString('en-US')}<i> / ${r.trials.toLocaleString('en-US')}</i></span></div>
+      <div class="stat"><span class="stat-label">中位分手</span><span class="stat-value">${r.medianEndYear ? `第 ${r.medianEndYear} 年` : '撐過終點'}</span></div>
+      <div class="stat"><span class="stat-label">最顛簸的一段</span><span class="stat-value">第 ${r.riskYear} 年</span></div>
+      <p class="verdict-foot">${esc(run.names[0])} 和 ${esc(run.names[1])} · ${esc(run.endLabel)} ${esc(scenario.verb)}</p>
     </div>`;
 }
 
@@ -352,18 +351,18 @@ function renderChart(run) {
   });
 
   const tickStep = r.years <= 12 ? 1 : Math.ceil(r.years / 10);
-  let ticks = `<text class="chart-axis" x="${L}" y="${H - 14}" text-anchor="middle">now</text>`;
+  let ticks = `<text class="chart-axis" x="${L}" y="${H - 14}" text-anchor="middle">現在</text>`;
   for (let yr = tickStep; yr <= r.years; yr += tickStep) {
-    ticks += `<text class="chart-axis" x="${x(yr * 12)}" y="${H - 14}" text-anchor="middle">${yr}y</text>`;
+    ticks += `<text class="chart-axis" x="${x(yr * 12)}" y="${H - 14}" text-anchor="middle">${yr} 年</text>`;
   }
 
   const rx1 = x(Math.max(0, (r.riskYear - 1) * 12));
   const rx2 = x(Math.min(M, r.riskYear * 12));
   const risk = `<rect class="chart-risk" x="${rx1}" y="${T}" width="${Math.max(2, rx2 - rx1)}" height="${H - T - B}"/>
     <line class="chart-risk-line" x1="${rx1}" y1="${T}" x2="${rx1}" y2="${H - B}"/>
-    <text class="chart-risk-label" x="${Math.min(rx1 + 6, W - 110)}" y="${T + 12}">roughest year</text>`;
+    <text class="chart-risk-label" x="${Math.min(rx1 + 6, W - 110)}" y="${T + 12}">最顛簸的一年</text>`;
 
-  els.chartWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of futures still together over time">
+  els.chartWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="隨著時間仍在一起的未來比例">
     <defs>
       <linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#7fe3b5" stop-opacity=".26"/>
@@ -378,7 +377,7 @@ function renderChart(run) {
     <circle class="chart-dot" id="chart-dot" r="4" cx="0" cy="0"/>
   </svg>`;
 
-  els.chartReadout.textContent = 'Hover the curve';
+  els.chartReadout.textContent = '把游標移到曲線';
 
   const svg = els.chartWrap.querySelector('svg');
   const guide = svg.querySelector('#chart-guide');
@@ -408,12 +407,12 @@ function renderChart(run) {
     const yr = m / 12;
     els.chartReadout.textContent =
       m < 12
-        ? `Month ${Math.max(1, m)} · ${Math.round(p * 100)}% ${verb}`
-        : `Year ${yr.toFixed(1)} · ${Math.round(p * 100)}% ${verb}`;
+        ? `第 ${Math.max(1, m)} 個月 · ${Math.round(p * 100)}% ${verb}`
+        : `第 ${yr.toFixed(1)} 年 · ${Math.round(p * 100)}% ${verb}`;
   });
   svg.addEventListener('pointerleave', () => {
     hide();
-    els.chartReadout.textContent = 'Hover the curve';
+    els.chartReadout.textContent = '把游標移到曲線';
   });
 }
 
@@ -436,19 +435,19 @@ function renderSplit(run) {
 
   els.splitCard.innerHTML = `
     <div class="card-head">
-      <h2>When futures end</h2>
-      <p>${r.ended.toLocaleString('en-US')} of ${r.trials.toLocaleString('en-US')} futures end before the horizon — ${share}% of the sample.</p>
+      <h2>未來在哪一年結束</h2>
+      <p>${r.trials.toLocaleString('en-US')} 種未來裡有 ${r.ended.toLocaleString('en-US')} 種在終點前結束——占樣本 ${share}%。</p>
     </div>
     <div class="bars">${buckets
       .map(
-        (b) => `<div class="bar" title="Year ${b.label}: ${b.count.toLocaleString('en-US')} futures">
+        (b) => `<div class="bar" title="第 ${b.label} 年：${b.count.toLocaleString('en-US')} 種未來">
           <i style="height:${Math.max(2, (b.count / max) * 100)}%"></i><b>${b.label}</b>
         </div>`
       )
       .join('')}</div>
-    <p class="split-foot">${r.medianEndYear ? `Median split: year ${r.medianEndYear}` : 'No simulated future ended in this window.'}${
-    r.modeYear ? ` · Busiest year: ${r.modeYear}` : ''
-  } · bars count years since ${formatDate(run.startDate)}.</p>`;
+    <p class="split-foot">${r.medianEndYear ? `中位分手：第 ${r.medianEndYear} 年` : '這段期間沒有模擬未來結束。'}${
+    r.modeYear ? ` · 最集中的一年：${r.modeYear}` : ''
+  } · 長條是從 ${formatDate(run.startDate)} 起算的年數。</p>`;
 }
 
 function renderLevers(run) {
@@ -458,27 +457,28 @@ function renderLevers(run) {
 
   const items = improvements.length
     ? improvements
-        .map(
-          (l) => `<li class="lever">
-        <div class="lever-top"><span>${esc(l.label)}</span><span class="delta">+${Math.round(l.delta * 100)} pts</span></div>
-        <div class="lever-detail">Push ${esc(l.label.toLowerCase())} to ${l.target} → ${Math.round(l.prob * 100)}% ${esc(verb)} (from ${base}%).</div>
-        <button type="button" class="btn-tiny" data-lever="${l.key}" data-target="${l.target}">Try this future</button>
-      </li>`
-        )
+        .map((l) => {
+          const probPts = Math.round(l.prob * 100);
+          return `<li class="lever">
+        <div class="lever-top"><span>${esc(l.label)}</span><span class="delta">+${probPts - base} 分</span></div>
+        <div class="lever-detail">把「${esc(l.label)}」推到 ${l.target} → ${probPts}% ${esc(verb)}（目前 ${base}%）</div>
+        <button type="button" class="btn-tiny" data-lever="${l.key}" data-target="${l.target}">試試這個未來</button>
+      </li>`;
+        })
         .join('')
-    : `<li class="lever"><div class="lever-detail">No single dial moves the answer much from here — the outcome is spread across everything.</div></li>`;
+    : `<li class="lever"><div class="lever-detail">從這裡開始，沒有任何單一旋鈕能明顯改變答案——結果散在每一件事上。</div></li>`;
 
   const vuln =
     vulnerability && vulnerability.delta > 0.015
-      ? `<p class="vuln">Biggest vulnerability: <b>${esc(vulnerability.label.toLowerCase())}</b> at ${Math.round(
+      ? `<p class="vuln">最大的弱點：<b>${esc(vulnerability.label)}</b> 現在是 ${Math.round(
           vulnerability.current
-        )}. Drop it to ${vulnerability.target} and the odds fall to ${Math.round(vulnerability.prob * 100)}%.</p>`
+        )}。掉到 ${vulnerability.target}，機率會落到 ${Math.round(vulnerability.prob * 100)}%。</p>`
       : '';
 
   els.leverCard.innerHTML = `
     <div class="card-head">
-      <h2>What would move the needle</h2>
-      <p>Each dial pushed to its best setting, everything else held still.</p>
+      <h2>什麼能真正改變結果</h2>
+      <p>把單一旋鈕推到最佳值，其他條件不動。</p>
     </div>
     <ul class="levers">${items}</ul>${vuln}`;
 }
@@ -499,23 +499,23 @@ function renderFactorReads(run) {
 
   els.factorCard.innerHTML = `
     <div class="card-head">
-      <h2>What is pushing the odds</h2>
-      <p>Each dial's effect on the monthly risk at the value you set.</p>
+      <h2>什麼在推動機率</h2>
+      <p>每個旋鈕在你設定的數值上，對每月風險的影響。</p>
     </div>
     <ul class="factor-reads">${rows}</ul>
-    <p class="legend-note">Green lowers the chance of the situation ending, coral raises it. Each bar is that dial's current value.</p>`;
+    <p class="legend-note">綠色降低結束的機率，橘紅提高。長條是該旋鈕目前的數值。</p>`;
 }
 
 function renderTimeline(run) {
   els.timelineCard.innerHTML = `
     <div class="card-head">
-      <h2>One simulated path</h2>
-      <p>A plausible sequence drawn from the dials that pull hardest.</p>
+      <h2>一條模擬路徑</h2>
+      <p>從拉動最用力的旋鈕長出來的一段可能劇情。</p>
     </div>
     <ol class="timeline">${run.timeline
       .map(
         (b) => `<li class="beat">
-        <div class="beat-year">Year ${b.year} · ${esc(b.phase)}</div>
+        <div class="beat-year">第 ${b.year} 年 · ${esc(b.phase)}</div>
         <div class="beat-title">${esc(b.title)}</div>
         <p class="beat-body">${esc(b.body)}</p>
       </li>`
@@ -539,7 +539,7 @@ function writeStore(items) {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(items));
   } catch (err) {
-    toast('This browser would not store the run');
+    toast('這個瀏覽器無法儲存這次模擬');
   }
 }
 
@@ -550,11 +550,11 @@ function renderLibrary() {
     .map((item) => {
       const pct = Math.round(item.prob * 100);
       const cls = pct >= 60 ? '' : pct >= 45 ? 'mid' : 'low';
-      return `<div class="saved" data-id="${item.id}" role="button" tabindex="0" aria-label="Open ${esc(item.title)}">
+      return `<div class="saved" data-id="${item.id}" role="button" tabindex="0" aria-label="開啟 ${esc(item.title)}">
         <button class="saved-del" data-del="${item.id}" type="button" aria-label="Delete saved run">×</button>
         <span class="saved-prob ${cls}">${pct}%</span>
         <span class="saved-title">${esc(item.title)}</span>
-        <span class="saved-meta">${esc(item.names[0])} &amp; ${esc(item.names[1])} · ${item.years}y · saved ${shortDate(item.savedAt)}</span>
+        <span class="saved-meta">${esc(item.names[0])} 和 ${esc(item.names[1])} · ${item.years} 年 · 存於 ${shortDate(item.savedAt)}</span>
       </div>`;
     })
     .join('');
@@ -578,7 +578,7 @@ function saveRun() {
   });
   writeStore(items.slice(0, 24));
   renderLibrary();
-  toast('Saved to your shelf');
+  toast('已存進收藏');
 }
 
 function openSaved(id) {
@@ -600,10 +600,10 @@ function deleteSaved(id) {
   const items = readStore();
   const target = items.find((i) => i.id === id);
   if (!target) return;
-  if (!window.confirm(`Delete “${target.title}”?`)) return;
+  if (!window.confirm(`要刪除「${target.title}」嗎？`)) return;
   writeStore(items.filter((i) => i.id !== id));
   renderLibrary();
-  toast('Run deleted');
+  toast('已刪除');
 }
 
 /* ---------------- share / restore ---------------- */
@@ -611,7 +611,7 @@ function deleteSaved(id) {
 function applyRun(payload, { run = true } = {}) {
   if (!payload || typeof payload !== 'object') return;
   state.scenarioId = getScenario(payload.s).id;
-  state.names = [payload.a || 'Person A', payload.b || 'Person B'];
+  state.names = [payload.a || '人物 A', payload.b || '人物 B'];
   state.startDate = /^\d{4}-\d{2}-\d{2}$/.test(payload.d || '') ? payload.d : todayISO();
   state.years = clamp(Number(payload.y) || 10, 1, 30);
   state.seed = Number(payload.seed) || randomSeed();
@@ -634,14 +634,14 @@ async function copyLink() {
   const url = `${location.origin}${location.pathname}${hash}`;
   try {
     await navigator.clipboard.writeText(url);
-    toast('Link copied — it carries every dial');
+    toast('連結已複製，所有旋鈕都在裡面');
   } catch (err) {
     try {
       history.replaceState(null, '', hash);
     } catch (e) {
       /* ignore */
     }
-    toast('Link is in the address bar');
+    toast('連結已在網址列');
   }
 }
 
@@ -666,7 +666,7 @@ function wire() {
   els.builder.addEventListener('submit', (event) => {
     event.preventDefault();
     if (els.run.disabled) return;
-    state.names = [els.nameA.value.trim() || 'Person A', els.nameB.value.trim() || 'Person B'];
+    state.names = [els.nameA.value.trim() || '人物 A', els.nameB.value.trim() || '人物 B'];
     runWithBusy();
   });
 
@@ -724,7 +724,7 @@ function wire() {
 
   els.rerun.addEventListener('click', () => {
     runWithBusy({ reroll: true });
-    toast('Fresh luck, same dials');
+    toast('同樣的旋鈕，換一種運氣');
   });
 
   els.newRun.addEventListener('click', newScenario);
@@ -740,7 +740,7 @@ function wire() {
     if (index < 0) return;
     state.values[index] = Number(button.dataset.target);
     runWithBusy();
-    toast(`${scenario.factors[index].label} set to ${button.dataset.target}`);
+    toast(`已把「${scenario.factors[index].label}」調到 ${button.dataset.target}`);
   });
 
   els.libraryList.addEventListener('click', (event) => {

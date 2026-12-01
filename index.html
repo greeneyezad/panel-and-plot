@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Horizon runs thousands of simulated futures for a marriage, a friendship, a family bond or a partnership — and shows you what the odds look like.">
-<title>Horizon — run the future before you live it</title>
+<meta name="description" content="Horizon 會為一段婚姻、友情、親情或合夥關係跑出上千種可能的未來，告訴你其中有多少種還站得住。">
+<title>Horizon — 先跑一遍未來，再活進去</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1016'/%3E%3Cpath d='M5 23a11 11 0 0 1 22 0' fill='none' stroke='%23ffb45e' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='23' r='2.4' fill='%23ffb45e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,17 +13,17 @@
 <div class="aurora" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./" aria-label="Horizon home">
+  <a class="brand" href="./" aria-label="Horizon 首頁">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M5 23a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       <circle cx="16" cy="23" r="2.4" fill="currentColor"/>
     </svg>
     <span class="brand-name">Horizon</span>
-    <span class="brand-tag">future simulator</span>
+    <span class="brand-tag">未來模擬器</span>
   </a>
   <div class="topbar-meta">
-    <span class="pill"><i class="dot" aria-hidden="true"></i>Runs in your browser</span>
-    <span class="pill pill-quiet">Simulation, not prediction</span>
+    <span class="pill"><i class="dot" aria-hidden="true"></i>在你的瀏覽器裡運算</span>
+    <span class="pill pill-quiet">模擬，不是預言</span>
   </div>
 </header>
 
@@ -34,26 +34,25 @@
     <div class="promo" role="note">
       <span class="promo-dot" aria-hidden="true"></span>
       <span class="promo-zh">新學員領取$300積分</span>
-      <span class="promo-en">New students get $300 in credits</span>
     </div>
 
     <div class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Scenario simulator</p>
-        <h1>See how it <em>might</em> end.</h1>
-        <p class="lead">Name two people, pick the date, and set the dials that actually decide these things. Horizon runs thousands of possible futures and counts how many still have them together.</p>
+        <p class="eyebrow">情境模擬器</p>
+        <h1>看看它<em>可能</em>怎麼結束。</h1>
+        <p class="lead">寫下兩個人的名字、選好日期，再把真正決定結果的那些旋鈕，調到它們實際的位置。Horizon 會跑出上千種可能的未來，數一數其中有多少種，他們還在一起。</p>
         <div class="hero-tags">
-          <span>5 scenario models</span>
-          <span>6,000 futures per run</span>
-          <span>Nothing leaves your browser</span>
+          <span>5 種情境模型</span>
+          <span>每次 6,000 種未來</span>
+          <span>資料不離開瀏覽器</span>
         </div>
       </div>
       <aside class="specimen" aria-hidden="true">
         <div class="specimen-top">
-          <span class="specimen-kicker">Sample run</span>
-          <span class="specimen-meta">10 yr · seed 4f2a</span>
+          <span class="specimen-kicker">範例模擬</span>
+          <span class="specimen-meta">10 年 · 種子 4f2a</span>
         </div>
-        <p class="specimen-title">Will John &amp; Jade still be married in 2031?</p>
+        <p class="specimen-title">John 和 Jade 2031 年還會是夫妻嗎？</p>
         <div class="specimen-num">78<span>%</span></div>
         <svg class="specimen-chart" viewBox="0 0 240 76" preserveAspectRatio="none">
           <defs>
@@ -65,72 +64,72 @@
           <path d="M0,14 C34,15 58,20 84,27 C112,35 138,48 164,55 C190,62 214,66 240,69 L240,76 L0,76 Z" fill="url(#spec-fill)"/>
           <path d="M0,14 C34,15 58,20 84,27 C112,35 138,48 164,55 C190,62 214,66 240,69" fill="none" stroke="#7fe3b5" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <div class="specimen-foot"><span>4,912 of 6,000 futures</span><span>23 Apr 2031</span></div>
+        <div class="specimen-foot"><span>6,000 種未來裡有 4,912 種</span><span>2031年4月23日</span></div>
       </aside>
     </div>
 
     <form id="builder" class="builder" novalidate>
       <div class="card">
         <div class="card-head">
-          <h2><span class="step">01</span>What are we simulating?</h2>
-          <p>Each model watches a different set of forces. Pick the closest fit.</p>
+          <h2><span class="step">01</span>我們在模擬什麼？</h2>
+          <p>每種模型關注不同的力量，挑最接近的一個。</p>
         </div>
-        <div class="type-grid" id="type-grid" role="group" aria-label="Scenario type"></div>
+        <div class="type-grid" id="type-grid" role="group" aria-label="情境類型"></div>
       </div>
 
       <div class="builder-grid">
         <div class="card">
           <div class="card-head">
-            <h2><span class="step">02</span>Who, and when</h2>
+            <h2><span class="step">02</span>誰，以及什麼時候</h2>
           </div>
           <label class="field">
-            <span class="field-label">Scenario</span>
+            <span class="field-label">情境</span>
             <input id="title" type="text" maxlength="140" autocomplete="off" spellcheck="false">
           </label>
           <div class="field-row">
             <label class="field">
-              <span class="field-label">Person A</span>
+              <span class="field-label">人物 A</span>
               <input id="name-a" type="text" maxlength="40" placeholder="John" autocomplete="off">
             </label>
             <label class="field">
-              <span class="field-label">Person B</span>
+              <span class="field-label">人物 B</span>
               <input id="name-b" type="text" maxlength="40" placeholder="Jade" autocomplete="off">
             </label>
           </div>
           <div class="field-row">
             <label class="field">
-              <span class="field-label">As of</span>
+              <span class="field-label">起始日期</span>
               <input id="start-date" type="date">
             </label>
             <div class="field">
-              <span class="field-label">Look ahead</span>
+              <span class="field-label">往後看</span>
               <div class="range-line">
                 <input id="years" type="range" min="1" max="30" step="1" value="10">
-                <output id="years-out" for="years">10 years</output>
+                <output id="years-out" for="years">10 年</output>
               </div>
             </div>
           </div>
-          <p class="hint" id="end-date-hint">Outcome checked 10 years from today.</p>
+          <p class="hint" id="end-date-hint">結果檢查日：從今天起算 10 年。</p>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h2><span class="step">03</span>The dials</h2>
-            <p>Set each one where it really is, not where you hope it is.</p>
+            <h2><span class="step">03</span>這些旋鈕</h2>
+            <p>照實設定，不是照希望設定。</p>
           </div>
-          <div class="presets" id="presets" role="group" aria-label="Quick presets">
-            <button type="button" data-preset="strong">Strong footing</button>
-            <button type="button" data-preset="mixed">Mixed</button>
-            <button type="button" data-preset="rocky">Rocky</button>
+          <div class="presets" id="presets" role="group" aria-label="快速預設">
+            <button type="button" data-preset="strong">穩固</button>
+            <button type="button" data-preset="mixed">混合</button>
+            <button type="button" data-preset="rocky">動盪</button>
           </div>
           <div class="factor-grid" id="factor-grid"></div>
         </div>
       </div>
 
       <div class="run-row">
-        <p class="run-note" id="run-note">6,000 futures · monthly steps</p>
+        <p class="run-note" id="run-note">6,000 種未來 · 逐月推演</p>
         <button class="btn-primary" id="run" type="submit">
-          <span>Run the simulation</span>
+          <span>開始模擬</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -138,23 +137,23 @@
 
     <section class="library" id="library" hidden>
       <div class="section-head">
-        <h2>Your shelf</h2>
-        <p>Saved futures, kept in this browser.</p>
+        <h2>你的收藏</h2>
+        <p>存在這個瀏覽器裡的模擬。</p>
       </div>
       <div class="library-list" id="library-list"></div>
     </section>
 
     <section class="card method">
       <div class="card-head">
-        <h2>How the model thinks</h2>
-        <p>Three steps, no black box.</p>
+        <h2>模型怎麼想</h2>
+        <p>三個步驟，沒有黑箱。</p>
       </div>
       <ol class="method-steps">
-        <li><b>The dials drift.</b> Each one is only a starting point. Every simulated year it wanders — some futures get easier, some get harder, and neither is a straight line.</li>
-        <li><b>Pressure becomes risk.</b> Each month, the combined strain sets the chance of the situation ending. Good years get a honeymoon; the model expects a rough patch in the middle for long relationships.</li>
-        <li><b>Futures are counted.</b> Thousands of independent runs, each with its own luck. The percentage is simply how many of them were still standing at the horizon.</li>
+        <li><b>旋鈕會漂移。</b>每個數值只是起點。每過一年它就會晃動——有些未來變順、有些變難，而且從來不是直線。</li>
+        <li><b>壓力會變成風險。</b>每個月，所有因素合起來決定「結束」的機率。剛開始有蜜月期；長期關係在中段會被預期遇到一段顛簸。</li>
+        <li><b>未來會被計數。</b>數千條獨立的模擬，各自有自己的運氣。百分比就是走到終點時還站著的比例。</li>
       </ol>
-      <p class="fine">Horizon is a toy model built for thinking, not a forecast. It knows nothing about the people involved beyond the dials you set, and it can be wrong in both directions. Real life has surprises this model cannot see.</p>
+      <p class="fine">Horizon 是拿來思考的玩具模型，不是預測。除了你設定的旋鈕，它對這些人一無所知，而且兩個方向都可能出錯。真實人生有這個模型看不見的意外。</p>
     </section>
   </section>
 
@@ -163,16 +162,16 @@
     <div class="result-head">
       <button class="btn-ghost" id="back" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Adjust the dials
+        調整旋鈕
       </button>
       <div class="result-title-wrap">
-        <p class="eyebrow" id="result-eyebrow">Simulated outcome</p>
+        <p class="eyebrow" id="result-eyebrow">模擬結果</p>
         <h1 class="result-title" id="result-title"></h1>
         <p class="result-meta" id="result-meta"></p>
       </div>
       <div class="result-head-actions">
-        <button class="btn-ghost" id="copy-link" type="button">Copy link</button>
-        <button class="btn-ghost" id="save-run" type="button">Save</button>
+        <button class="btn-ghost" id="copy-link" type="button">複製連結</button>
+        <button class="btn-ghost" id="save-run" type="button">收藏</button>
       </div>
     </div>
 
@@ -181,10 +180,10 @@
     <div class="card chart-card">
       <div class="card-head chart-head">
         <div>
-          <h2>Survival curve</h2>
-          <p>Share of futures still together, month by month.</p>
+          <h2>存活曲線</h2>
+          <p>每個月仍在一起的未來比例。</p>
         </div>
-        <div class="chart-readout" id="chart-readout">Hover the curve</div>
+        <div class="chart-readout" id="chart-readout">把游標移到曲線</div>
       </div>
       <div class="chart-wrap" id="chart-wrap"></div>
     </div>
@@ -201,17 +200,17 @@
 
     <div class="result-actions">
       <button class="btn-primary" id="rerun" type="button">
-        <span>Re-roll the futures</span>
+        <span>重新擲一次未來</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button class="btn-ghost" id="new-run" type="button">Start a new scenario</button>
+      <button class="btn-ghost" id="new-run" type="button">開始新的情境</button>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <span>Horizon</span>
-  <span>A thought experiment in probability. Not advice, not a forecast, not fate.</span>
+  <span>一場關於機率的思考實驗。不是建議，不是預言，也不是命運。</span>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

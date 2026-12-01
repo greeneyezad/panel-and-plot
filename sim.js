@@ -5,102 +5,102 @@
 export const SCENARIOS = [
   {
     id: 'marriage',
-    label: 'Marriage',
-    blurb: 'Vows under pressure',
-    verb: 'still married',
+    label: '婚姻',
+    blurb: '誓言遇上壓力',
+    verb: '仍是夫妻',
     base: 0.0026,
     honeymoon: 0.55,
     dipYear: 6.5,
-    question: (a, b, years) => `Will ${a} & ${b} still be married in ${years} years?`,
+    question: (a, b, years) => `${a} 和 ${b} ${years} 年後還會是夫妻嗎？`,
     factors: [
-      { key: 'trust', label: 'Trust', hint: 'Do they believe each other without needing proof?', weight: 1.1, start: 64 },
-      { key: 'repair', label: 'Repair after fights', hint: 'How fast conflict turns back into conversation.', weight: 1.15, start: 58 },
-      { key: 'direction', label: 'Shared direction', hint: 'The same picture of the next five years.', weight: 0.85, start: 60 },
-      { key: 'affection', label: 'Warmth & affection', hint: 'Small daily gestures, not grand ones.', weight: 0.8, start: 62 },
-      { key: 'support', label: 'People in their corner', hint: 'Friends and family who want it to work.', weight: 0.6, start: 55 },
-      { key: 'money', label: 'Money strain', hint: 'Debt, unequal earnings, tight months.', weight: -0.9, start: 45 },
-      { key: 'load', label: 'Life load', hint: 'Work hours, caregiving, health, sleep.', weight: -0.85, start: 55 },
-      { key: 'time', label: 'Time together', hint: 'Hours actually spent in the same room, awake.', weight: 0.7, start: 52 },
+      { key: 'trust', label: '信任', hint: '他們需要證據才相信對方嗎？', weight: 1.1, start: 64 },
+      { key: 'repair', label: '吵架後的修復', hint: '衝突多快能變回對話。', weight: 1.15, start: 58 },
+      { key: 'direction', label: '共同方向', hint: '對未來五年有沒有一樣的畫面。', weight: 0.85, start: 60 },
+      { key: 'affection', label: '溫度與親密', hint: '日常的小動作，不是大場面。', weight: 0.8, start: 62 },
+      { key: 'support', label: '身邊的人', hint: '希望他們好的朋友與家人。', weight: 0.6, start: 55 },
+      { key: 'money', label: '金錢壓力', hint: '負債、收入落差、手頭緊。', weight: -0.9, start: 45 },
+      { key: 'load', label: '生活負荷', hint: '工時、照顧、健康、睡眠。', weight: -0.85, start: 55 },
+      { key: 'time', label: '相處時間', hint: '真正醒著待在同一個房間的小時數。', weight: 0.7, start: 52 },
     ],
   },
   {
     id: 'dating',
-    label: 'Dating',
-    blurb: 'Early, undecided years',
-    verb: 'still together',
+    label: '交往',
+    blurb: '還沒定下來的那些年',
+    verb: '仍在一起',
     base: 0.0058,
     honeymoon: 0.72,
     dipYear: 0,
-    question: (a, b, years) => `Will ${a} & ${b} still be together in ${years} years?`,
+    question: (a, b, years) => `${a} 和 ${b} ${years} 年後還會在一起嗎？`,
     factors: [
-      { key: 'trust', label: 'Trust', hint: 'Do they believe each other without needing proof?', weight: 1.05, start: 62 },
-      { key: 'repair', label: 'Repair after fights', hint: 'How fast conflict turns back into conversation.', weight: 1.0, start: 55 },
-      { key: 'affection', label: 'Warmth & affection', hint: 'Small daily gestures, not grand ones.', weight: 0.95, start: 66 },
-      { key: 'fun', label: 'Shared fun', hint: 'Do they still laugh at the same things?', weight: 0.75, start: 64 },
-      { key: 'direction', label: 'Shared direction', hint: 'The same picture of the next few years.', weight: 0.7, start: 48 },
-      { key: 'distance', label: 'Distance & logistics', hint: 'Miles, schedules, and who travels.', weight: -0.8, start: 40 },
-      { key: 'load', label: 'Life load', hint: 'Work hours, caregiving, health, sleep.', weight: -0.7, start: 52 },
-      { key: 'money', label: 'Money strain', hint: 'Debt, unequal earnings, tight months.', weight: -0.55, start: 45 },
+      { key: 'trust', label: '信任', hint: '他們需要證據才相信對方嗎？', weight: 1.05, start: 62 },
+      { key: 'repair', label: '吵架後的修復', hint: '衝突多快能變回對話。', weight: 1.0, start: 55 },
+      { key: 'affection', label: '溫度與親密', hint: '日常的小動作，不是大場面。', weight: 0.95, start: 66 },
+      { key: 'fun', label: '共同的樂趣', hint: '還會為同樣的事情笑嗎？', weight: 0.75, start: 64 },
+      { key: 'direction', label: '共同方向', hint: '對接下來幾年有沒有類似的打算。', weight: 0.7, start: 48 },
+      { key: 'distance', label: '距離與現實安排', hint: '幾公里、幾班車，還有誰去找誰。', weight: -0.8, start: 40 },
+      { key: 'load', label: '生活負荷', hint: '工時、照顧、健康、睡眠。', weight: -0.7, start: 52 },
+      { key: 'money', label: '金錢壓力', hint: '負債、收入落差、手頭緊。', weight: -0.55, start: 45 },
     ],
   },
   {
     id: 'friendship',
-    label: 'Friendship',
-    blurb: 'The slow drift apart',
-    verb: 'still close',
+    label: '友誼',
+    blurb: '慢慢走散的過程',
+    verb: '仍是好友',
     base: 0.0034,
     honeymoon: 1,
     dipYear: 0,
-    question: (a, b, years) => `Will ${a} & ${b} still be close friends in ${years} years?`,
+    question: (a, b, years) => `${a} 和 ${b} ${years} 年後還會是好朋友嗎？`,
     factors: [
-      { key: 'contact', label: 'Staying in touch', hint: 'Who texts first, and how often.', weight: 1.1, start: 55 },
-      { key: 'history', label: 'Shared history', hint: "How much they've already been through.", weight: 0.75, start: 70 },
-      { key: 'reliability', label: 'Showing up', hint: 'Reliable when it actually matters.', weight: 0.9, start: 62 },
-      { key: 'repair', label: 'Clearing the air', hint: 'What happens after a real fight.', weight: 0.85, start: 52 },
-      { key: 'reciprocity', label: 'Effort both ways', hint: 'Or one person doing all the reaching.', weight: 0.7, start: 58 },
-      { key: 'stage', label: 'Life-stage alignment', hint: 'Same season of life, or not.', weight: 0.65, start: 50 },
-      { key: 'distance', label: 'Distance & logistics', hint: 'Miles, time zones, schedules.', weight: -0.7, start: 42 },
-      { key: 'friction', label: 'Unspoken friction', hint: 'The thing neither of them will bring up.', weight: -0.8, start: 45 },
+      { key: 'contact', label: '保持聯絡', hint: '誰先傳訊息，多久一次。', weight: 1.1, start: 55 },
+      { key: 'history', label: '共同回憶', hint: '他們已經一起撐過多少事。', weight: 0.75, start: 70 },
+      { key: 'reliability', label: '說到做到', hint: '真的需要的時候，人會出現。', weight: 0.9, start: 62 },
+      { key: 'repair', label: '把話說開', hint: '真的吵過一次之後會怎樣。', weight: 0.85, start: 52 },
+      { key: 'reciprocity', label: '雙向的付出', hint: '還是只有一個人在主動。', weight: 0.7, start: 58 },
+      { key: 'stage', label: '人生階段對齊', hint: '是不是處在同樣的季節。', weight: 0.65, start: 50 },
+      { key: 'distance', label: '距離與現實安排', hint: '幾公里、幾個時區、幾份班表。', weight: -0.7, start: 42 },
+      { key: 'friction', label: '沒說出口的摩擦', hint: '兩個人都還沒提起的那件事。', weight: -0.8, start: 45 },
     ],
   },
   {
     id: 'family',
-    label: 'Family',
-    blurb: 'Blood, history, boundaries',
-    verb: 'still close',
+    label: '家庭',
+    blurb: '血緣、歷史、界線',
+    verb: '仍然親近',
     base: 0.0028,
     honeymoon: 1,
     dipYear: 0,
-    question: (a, b, years) => `Will ${a} & ${b} still be close in ${years} years?`,
+    question: (a, b, years) => `${a} 和 ${b} ${years} 年後還會親近嗎？`,
     factors: [
-      { key: 'closeness', label: 'Closeness', hint: 'How much they actually talk.', weight: 1.05, start: 58 },
-      { key: 'respect', label: 'Respect', hint: 'Do they take each other seriously?', weight: 0.95, start: 62 },
-      { key: 'history', label: 'Shared history', hint: "How much they've already been through.", weight: 0.7, start: 70 },
-      { key: 'boundaries', label: 'Clean boundaries', hint: 'Can they say no without a war?', weight: 0.8, start: 52 },
-      { key: 'support', label: 'Peacemakers', hint: 'Siblings, in-laws, people in the middle.', weight: 0.6, start: 55 },
-      { key: 'care', label: 'Care burden', hint: 'Who looks after whom, and at what cost.', weight: -0.75, start: 45 },
-      { key: 'grievance', label: 'Old grievance', hint: 'The thing nobody has said out loud.', weight: -0.95, start: 50 },
-      { key: 'distance', label: 'Distance', hint: 'Miles, or just years of not calling.', weight: -0.65, start: 40 },
+      { key: 'closeness', label: '親近感', hint: '他們實際上多常講話。', weight: 1.05, start: 58 },
+      { key: 'respect', label: '尊重', hint: '有沒有把對方當一回事。', weight: 0.95, start: 62 },
+      { key: 'history', label: '共同回憶', hint: '他們已經一起撐過多少事。', weight: 0.7, start: 70 },
+      { key: 'boundaries', label: '清楚的界線', hint: '能不能說不，而不掀起戰爭。', weight: 0.8, start: 52 },
+      { key: 'support', label: '中間的和事佬', hint: '兄弟姊妹、姻親、願意傳話的人。', weight: 0.6, start: 55 },
+      { key: 'care', label: '照顧負擔', hint: '誰在照顧誰，代價是什麼。', weight: -0.75, start: 45 },
+      { key: 'grievance', label: '舊的委屈', hint: '沒有人願意說出口的那件事。', weight: -0.95, start: 50 },
+      { key: 'distance', label: '距離', hint: '幾公里，或者只是好幾年沒打。', weight: -0.65, start: 40 },
     ],
   },
   {
     id: 'business',
-    label: 'Partnership',
-    blurb: 'Two founders, one runway',
-    verb: 'still building it together',
+    label: '合夥',
+    blurb: '兩個創辦人，一條現金跑道',
+    verb: '還一起在做這件事',
     base: 0.011,
     honeymoon: 0.85,
     dipYear: 3.5,
-    question: (a, b, years) => `Will ${a} & ${b} still be building this together in ${years} years?`,
+    question: (a, b, years) => `${a} 和 ${b} ${years} 年後還會一起做這件事嗎？`,
     factors: [
-      { key: 'demand', label: 'Market demand', hint: 'Do enough people want this enough to pay?', weight: 1.15, start: 58 },
-      { key: 'team', label: 'Founder alignment', hint: 'Same exit, same appetite for risk.', weight: 1.1, start: 60 },
-      { key: 'execution', label: 'Execution', hint: 'Can they ship what they promise?', weight: 0.95, start: 62 },
-      { key: 'focus', label: 'Product focus', hint: 'How many things at once?', weight: 0.7, start: 50 },
-      { key: 'network', label: 'Network', hint: 'Warm doors when they need one.', weight: 0.55, start: 52 },
-      { key: 'cash', label: 'Cash pressure', hint: 'Runway, burn, the next payroll.', weight: -0.95, start: 55 },
-      { key: 'competition', label: 'Competitive heat', hint: 'How crowded the field is.', weight: -0.7, start: 50 },
-      { key: 'pressure', label: 'Personal strain', hint: 'Sleeplessness, relationships, health.', weight: -0.7, start: 50 },
+      { key: 'demand', label: '市場需求', hint: '想要的人夠多、願意付錢嗎？', weight: 1.15, start: 58 },
+      { key: 'team', label: '創辦人共識', hint: '同一個出口，同一種風險胃口。', weight: 1.1, start: 60 },
+      { key: 'execution', label: '執行力', hint: '說要做的東西做得出來嗎？', weight: 0.95, start: 62 },
+      { key: 'focus', label: '產品專注', hint: '同時做幾件事。', weight: 0.7, start: 50 },
+      { key: 'network', label: '人脈', hint: '需要的時候有沒有人願意開門。', weight: 0.55, start: 52 },
+      { key: 'cash', label: '現金壓力', hint: '跑道、燒錢速度、下一次發薪。', weight: -0.95, start: 55 },
+      { key: 'competition', label: '競爭壓力', hint: '這個賽場有多擁擠。', weight: -0.7, start: 50 },
+      { key: 'pressure', label: '個人壓力', hint: '睡不好、關係、健康。', weight: -0.7, start: 50 },
     ],
   },
 ];
@@ -294,9 +294,12 @@ export function simulate({ scenario, values, years, trials = 6000, seed = 1 }) {
  * What if one dial moved to its best (or worst) setting, everything else held?
  * Common random numbers, so the comparison is fair.
  */
-export function computeLevers({ scenario, values, years, seed, trials = 900 }) {
+export function computeLevers({ scenario, values, years, seed, baseProb, trials = 900 }) {
   const leverSeed = (seed ^ 0x5bf03635) >>> 0;
   const base = simulate({ scenario, values, years, trials, seed: leverSeed }).prob;
+  // lever effects are estimated on a smaller sample, then applied to the
+  // full-sample baseline so the numbers on screen add up
+  const anchor = typeof baseProb === 'number' ? baseProb : base;
   const improvements = [];
   let vulnerability = null;
 
@@ -322,147 +325,147 @@ export function computeLevers({ scenario, values, years, seed, trials = 900 }) {
         label: f.label,
         current: values[i],
         target: best,
-        prob: upProb,
+        prob: clamp(anchor + gain, 0, 1),
         delta: gain,
       });
     }
     if (!vulnerability || loss > vulnerability.delta) {
-      vulnerability = { key: f.key, label: f.label, current: values[i], target: worst, prob: downProb, delta: loss };
+      vulnerability = { key: f.key, label: f.label, current: values[i], target: worst, prob: clamp(anchor - loss, 0, 1), delta: loss };
     }
   });
 
   improvements.sort((a, b) => b.delta - a.delta);
-  return { base, improvements: improvements.slice(0, 3), vulnerability };
+  return { base: anchor, improvements: improvements.slice(0, 3), vulnerability };
 }
 
 /* ---------- narrative ---------- */
 
 const NARRATIVE = {
   trust: {
-    up: { h: 'The phone checks stop', d: '{a} and {b} stop auditing each other and start believing the boring version.' },
-    down: { h: 'A question that never gets asked twice', d: 'Something small goes unexplained, and {b} learns to read silence instead of asking.' },
+    up: { h: '不再查手機', d: '{a} 和 {b} 不再互相查證，開始相信那個比較無聊的版本。' },
+    down: { h: '一個沒被問第二次的問題', d: '有件小事始終沒解釋清楚，{b} 學會用沉默代替發問。' },
   },
   repair: {
-    up: { h: 'Fights get shorter', d: 'They still argue, but the gap between the fight and the first joke keeps shrinking.' },
-    down: { h: 'The fight outlives the reason', d: 'Disagreements stop resolving and start accumulating, one unspoken entry at a time.' },
+    up: { h: '吵架變短了', d: '他們還是會吵，但從吵架到第一句玩笑的距離，一年比一年短。' },
+    down: { h: '吵架比理由活得久', d: '分歧不再被解決，只是被存起來，一筆一筆記在沒說出口的帳上。' },
   },
   direction: {
-    up: { h: 'The same map', d: 'They start describing the next five years with the same nouns in the same order.' },
-    down: { h: 'Two futures, one address', d: '{a} plans a move; {b} plans a house. Neither notices until the paperwork.' },
+    up: { h: '同一張地圖', d: '他們描述未來五年時，開始用同樣的名詞、同樣的順序。' },
+    down: { h: '兩種未來，一個地址', d: '{a} 在規劃搬家，{b} 在規劃買房，兩個人都沒發現。' },
   },
   affection: {
-    up: { h: 'Small gestures, daily', d: 'Coffee made without asking, a hand on a back in the kitchen. It compounds quietly.' },
-    down: { h: 'Roommates with a shared lease', d: 'Kindness becomes scheduling, and the warmth drains out of ordinary days first.' },
+    up: { h: '每天的小動作', d: '不用問就泡好的咖啡、廚房裡放在背上的手，安靜地累積。' },
+    down: { h: '同住一個屋簷的室友', d: '體貼變成排班，溫度先從最普通的日子裡漏光。' },
   },
   support: {
-    up: { h: 'People in their corner', d: 'Friends who call {a} out and family who show up without being asked.' },
-    down: { h: 'Advice from the sidelines', d: 'The people around them start keeping score, and both of them hear it.' },
+    up: { h: '站在他們這邊的人', d: '會當面提醒 {a} 的朋友，和不用人叫就出現的家人。' },
+    down: { h: '場邊的意見', d: '身邊的人開始記分，而兩個人都聽得見。' },
   },
   money: {
-    up: { h: 'The money question goes quiet', d: 'The tight months ease, and arguments stop circling the same envelope.' },
-    down: { h: 'Money becomes the third person', d: 'Every conversation routes back to the balance, and {b} starts hiding receipts.' },
+    up: { h: '錢的問題安靜下來', d: '手頭鬆了，爭執不再繞著同一個信封打轉。' },
+    down: { h: '錢成了第三個人', d: '每段對話都繞回帳戶餘額，{b} 開始把收據藏起來。' },
   },
   load: {
-    up: { h: 'Room to breathe', d: 'The load eases enough that they remember what they liked about each other.' },
-    down: { h: 'The year that eats everything', d: 'Work and caregiving swallow the calendar. What is left is logistics.' },
+    up: { h: '喘得過氣', d: '負擔鬆到他們重新想起，當初喜歡對方哪裡。' },
+    down: { h: '吃掉一切的那一年', d: '工作和照顧把行事曆吞掉，剩下的只有流程。' },
   },
   time: {
-    up: { h: 'Awake in the same room', d: 'They protect one evening a week and actually keep it.' },
-    down: { h: 'Parallel schedules', d: 'Two calendars, one bed. They start catching up by text.' },
+    up: { h: '醒著待在同一個房間', d: '他們守住每週一個晚上，而且真的守住。' },
+    down: { h: '兩份行程，一張床', d: '他們開始用訊息補進度。' },
   },
   fun: {
-    up: { h: 'Still funny to each other', d: 'The private jokes survive, which turns out to be most of the work.' },
-    down: { h: 'Polite and pleasant', d: 'The laughter goes first, and neither of them can say exactly when.' },
+    up: { h: '還是覺得對方好笑', d: '那些只有他們懂的玩笑活下來了，這其實是大部分的工作。' },
+    down: { h: '客氣而愉快', d: '笑聲先走，兩個人都說不出是哪一天。' },
   },
   distance: {
-    up: { h: 'The miles get smaller', d: 'One of them moves, or the travel gets easier, and logistics stop winning.' },
-    down: { h: 'A third party called time zones', d: 'Calls get rescheduled twice, then once, then not at all.' },
+    up: { h: '距離變小了', d: '其中一個人搬過去，或交通變容易，現實安排不再佔上風。' },
+    down: { h: '一個叫時區的第三者', d: '通話改了兩次時間，再一次，然後就沒有了。' },
   },
   contact: {
-    up: { h: 'Someone always texts first', d: 'The habit holds: a voice note, a bad photo, a running joke.' },
-    down: { h: 'The group chat goes quiet', d: 'Weeks pass. Then a birthday message that takes four drafts.' },
+    up: { h: '總有人先傳訊息', d: '習慣撐住了：一段語音、一張拍壞的照片、一個一直在講的梗。' },
+    down: { h: '群組安靜了', d: '幾週過去，然後是一則改了四次的生日快樂。' },
   },
   history: {
-    up: { h: 'The archive holds', d: 'They can reference twenty years in one sentence and both laugh.' },
-    down: { h: 'Nothing new to add to the archive', d: 'The old stories get told less, and no new ones replace them.' },
+    up: { h: '記憶還在', d: '他們能用一句話叫出二十年前，然後兩個人都笑了。' },
+    down: { h: '沒有新的故事可以加', d: '老故事越講越少，也沒有新的補上來。' },
   },
   reliability: {
-    up: { h: 'Shows up without being asked', d: 'When it matters, {a} is already in the car.' },
-    down: { h: 'A pattern of small absences', d: 'Three cancellations in a row teach {b} to stop counting on it.' },
+    up: { h: '不用叫就出現', d: '事情真的需要人的時候，{a} 已經在車上了。' },
+    down: { h: '一連串小小的缺席', d: '連續三次取消之後，{b} 學會不要期待。' },
   },
   reciprocity: {
-    up: { h: 'The effort evens out', d: 'The one who always drives starts getting driven.' },
-    down: { h: 'One side keeps the ledger', d: '{a} starts noticing exactly how often they are the one reaching out.' },
+    up: { h: '付出慢慢對等', d: '總是開車的那個人，開始被載。' },
+    down: { h: '只有一邊在記帳', d: '{a} 開始注意，自己到底多常是主動的那一方。' },
   },
   stage: {
-    up: { h: 'Same season, same speed', d: 'Kids, moves and career ladders line up closely enough to compare notes.' },
-    down: { h: 'Different speeds', d: 'One is buying a house; the other is still deciding which city to live in.' },
+    up: { h: '同一個季節、同樣的速度', d: '孩子、搬家、職涯的階梯，近到可以互相對照。' },
+    down: { h: '不同的速度', d: '一個人在看房子，另一個人還在想要住哪個城市。' },
   },
   friction: {
-    up: { h: 'The thing finally gets said', d: 'The unspoken irritation comes out badly, then honestly, and survives it.' },
-    down: { h: 'Everything unsaid, politely', d: 'They stay pleasant and slowly stop telling each other anything real.' },
+    up: { h: '那件事終於被說出口', d: '沒說出口的不滿先講得很糟，然後很誠實，然後活了下來。' },
+    down: { h: '什麼都沒說，很有禮貌', d: '他們保持客氣，也慢慢不再告訴對方任何真話。' },
   },
   closeness: {
-    up: { h: 'Regular, unhurried calls', d: 'Sunday calls become a fixture nobody has to schedule.' },
-    down: { h: 'Warmth by text', d: 'Birthdays are remembered. Nothing else is.' },
+    up: { h: '固定、不趕時間的電話', d: '週日的電話變成慣例，沒有人需要特別安排。' },
+    down: { h: '只剩訊息裡的溫度', d: '生日會被記得，其他都不會。' },
   },
   respect: {
-    up: { h: 'Taken seriously', d: "{b}'s opinion starts changing {a}'s mind, not just their mood." },
-    down: { h: 'Dismissed in public', d: 'A joke at the dinner table lands wrong and nobody corrects it.' },
+    up: { h: '被認真對待', d: '{b} 的意見開始改變 {a} 的想法，而不只是心情。' },
+    down: { h: '在餐桌上被消遣', d: '一句玩笑話落錯了地方，沒有人糾正。' },
   },
   boundaries: {
-    up: { h: 'A clean no', d: 'They learn to refuse without it becoming a betrayal.' },
-    down: { h: 'Every request is a test', d: 'Saying no costs a week of silence, so nobody says it.' },
+    up: { h: '乾淨的拒絕', d: '他們學會說不，而不必把它變成背叛。' },
+    down: { h: '每個請求都是測試', d: '說不要付出一週的沉默，所以沒有人說。' },
   },
   care: {
-    up: { h: 'The load is shared', d: 'Appointments, money and bad news get divided instead of absorbed.' },
-    down: { h: 'The care load lands', d: 'Someone gets sick, and the practical weight falls on one person.' },
+    up: { h: '照顧的重量平均了', d: '預約、錢、壞消息被分掉，而不是被一個人吸收。' },
+    down: { h: '照顧的重量落下來', d: '有人病了，實際的重量落在一個人身上。' },
   },
   grievance: {
-    up: { h: 'The thing gets named', d: 'The grievance is said out loud, badly, and then survived.' },
-    down: { h: 'The old wound reopens', d: 'Something from years ago gets cited in an argument, and the room changes temperature.' },
+    up: { h: '那件事被說出來', d: '舊的委屈講得很糟，然後被撐過去了。' },
+    down: { h: '舊傷重新打開', d: '好幾年前的事在爭執裡被搬出來，房間的溫度就變了。' },
   },
   demand: {
-    up: { h: 'Customers keep arriving', d: 'The product stops needing to be explained.' },
-    down: { h: 'A market that shrugs', d: 'The pitch gets tighter and the pipeline gets thinner anyway.' },
+    up: { h: '客戶持續上門', d: '產品不再需要解釋。' },
+    down: { h: '一個沒什麼反應的市場', d: '簡報越修越緊，管道卻越來越薄。' },
   },
   team: {
-    up: { h: 'Same exit in mind', d: 'The founders want the same ending badly enough to survive the middle.' },
-    down: { h: 'Two different companies', d: 'One wants to sell next year, the other wants a decade. Both keep hiring.' },
+    up: { h: '心裡是同一個結局', d: '創辦人想要同一個結尾，想要到足以撐過中段。' },
+    down: { h: '兩家不同的公司', d: '一個想明年賣掉，一個想做十年，兩邊都還在招人。' },
   },
   execution: {
-    up: { h: 'Promises become releases', d: 'What they say ships on Friday actually ships on Friday.' },
-    down: { h: 'A backlog of good intentions', d: 'The roadmap becomes a museum of things that almost launched.' },
+    up: { h: '承諾變成上線', d: '說週五要出的東西，週五真的出了。' },
+    down: { h: '一疊善意堆成的待辦', d: '路線圖變成一座「差一點就上線」的博物館。' },
   },
   focus: {
-    up: { h: 'One thing, done well', d: 'They kill the side projects and the product gets sharper.' },
-    down: { h: 'Four half-products', d: 'Every new idea gets built to sixty percent and then competes with the others.' },
+    up: { h: '只做一件事，做好', d: '他們砍掉旁邊的專案，產品就變利了。' },
+    down: { h: '四個半成品', d: '每個新點子都做到六成，然後跟其他點子搶注意力。' },
   },
   network: {
-    up: { h: 'A warm door opens', d: 'An intro turns into the customer or the hire they could not otherwise get.' },
-    down: { h: 'Cold outreach only', d: 'Every conversation starts from zero, and the founders do it themselves.' },
+    up: { h: '一扇溫熱的門打開', d: '一次介紹變成那個本來拿不到的客戶或人選。' },
+    down: { h: '只剩陌生開發', d: '每段對話都從零開始，而且得創辦人自己做。' },
   },
   cash: {
-    up: { h: 'Payroll month gets quiet', d: 'The balance stops being a monthly cliff and becomes a number they can plan around.' },
-    down: { h: 'The payroll month', d: 'Every decision starts with the balance sheet, and the good ideas get deferred.' },
+    up: { h: '發薪那個月安靜了', d: '餘額不再是每個月的懸崖，變成可以規劃的數字。' },
+    down: { h: '發薪的那個月', d: '每個決定都從資產負債表開始，好點子被往後推。' },
   },
   competition: {
-    up: { h: 'Room to move', d: 'They get a year without a serious rival and spend it well.' },
-    down: { h: 'A crowded field', d: 'A funded competitor starts pricing below them and the sales cycle lengthens.' },
+    up: { h: '場地變寬了', d: '他們拿到沒有強敵的一年，而且用得漂亮。' },
+    down: { h: '擁擠的賽場', d: '一家拿了錢的對手開始壓價，成交週期跟著拉長。' },
   },
   pressure: {
-    up: { h: 'A sustainable pace', d: 'They build at a speed that does not require recovery.' },
-    down: { h: 'Sleepless and short', d: 'A health scare, a family emergency, or just eleven months of bad sleep starts costing decisions.' },
+    up: { h: '可以持續的節奏', d: '他們用一種不需要恢復的速度在做。' },
+    down: { h: '睡不飽、耐性短', d: '一場健康驚嚇、一次家庭急事，或只是連續十一個月睡不好，開始吃掉判斷力。' },
   },
 };
 
 const LIFE_EVENTS = [
-  { title: 'A move', body: 'One of them changes city for work and every routine resets at once.' },
-  { title: 'A job change', body: 'A steady income disappears and a better one takes six months to arrive.' },
-  { title: 'A health scare', body: 'Something frightening turns up on a scan and the year reorganises around it.' },
-  { title: 'A windfall', body: 'Money that was not expected lands, and nobody agrees on what it is for.' },
-  { title: 'A loss in the family', body: 'A death pulls everyone closer for a while, then leaves a shape nobody knows how to fill.' },
-  { title: 'A long stretch apart', body: 'Circumstances keep them in different places for most of a year.' },
+  { title: '搬家', body: '其中一個人為了工作換城市，所有日常安排一次歸零。' },
+  { title: '換工作', body: '一份穩定收入消失，比較好的那份要六個月才到。' },
+  { title: '健康警訊', body: '檢查結果出現令人害怕的東西，那一整年都繞著它重排。' },
+  { title: '一筆意外之財', body: '沒預期的錢進來了，沒有人對它的用途有共識。' },
+  { title: '家裡有人離開', body: '一場喪事讓大家暫時靠近，然後留下一個沒人知道怎麼填的形狀。' },
+  { title: '長時間分開', body: '現實狀況讓他們大半年都待在不同地方。' },
 ];
 
 function fill(text, names) {
@@ -510,25 +513,25 @@ export function buildTimeline({ scenario, names, values, years, result, seed, en
   unique.forEach((year, i) => {
     const entry = sequence[i];
     if (!entry) return;
-    pushFactor(year, entry, i === 0 ? 'Early days' : 'The middle stretch');
+    pushFactor(year, entry, i === 0 ? '最初幾年' : '中段');
   });
 
   if (years >= 4) {
     const event = LIFE_EVENTS[Math.floor(rng() * LIFE_EVENTS.length)];
     const net = ranked.reduce((sum, r) => sum + r.effect, 0);
     const tail = net >= 0
-      ? 'They absorb it, mostly, because the ordinary week between them is still working.'
-      : 'It lands on a foundation that was already carrying more than it should.';
-    beats.push({ year: Math.round(years * 0.5), phase: 'A turn in the road', title: event.title, body: `${event.body} ${tail}` });
+      ? '他們大致撐住了，因為兩個人之間那個普通的一週還在運作。'
+      : '它落在一個本來就已經扛太多的地基上。';
+    beats.push({ year: Math.round(years * 0.5), phase: '路上的一個轉彎', title: event.title, body: `${event.body} ${tail}` });
   }
 
   const pct = Math.round(result.prob * 100);
   const survivors = Math.round(result.prob * result.trials).toLocaleString('en-US');
   beats.push({
     year: years,
-    phase: 'The horizon',
+    phase: '終點線',
     title: `${pct}% ${scenario.verb}`,
-    body: `Across ${result.trials.toLocaleString('en-US')} simulated futures, ${survivors} reached ${endLabel} with ${names[0]} and ${names[1]} ${scenario.verb}. The roughest stretch was year ${result.riskYear}.`,
+    body: `在 ${result.trials.toLocaleString('en-US')} 種模擬未來裡，有 ${survivors} 種走到 ${endLabel}，${names[0]} 和 ${names[1]} ${scenario.verb}。最顛簸的一段是第 ${result.riskYear} 年。`,
   });
 
   beats.sort((a, b) => a.year - b.year);
@@ -538,11 +541,11 @@ export function buildTimeline({ scenario, names, values, years, result, seed, en
 /* ---------- verdict copy ---------- */
 
 export function verdictFor(p) {
-  if (p >= 0.85) return { label: 'Near certain', tone: 'good', line: 'With these dials, almost every simulated future keeps them together.' };
-  if (p >= 0.7) return { label: 'Likely', tone: 'good', line: 'Most futures hold. The risk is real, but it is not the base case.' };
-  if (p >= 0.56) return { label: 'Leaning yes', tone: 'warm', line: 'A little more likely than not — close enough that small changes matter.' };
-  if (p >= 0.44) return { label: 'Coin flip', tone: 'warm', line: 'Genuinely undecided. One dial moved either way flips the answer.' };
-  if (p >= 0.3) return { label: 'Leaning no', tone: 'bad', line: 'Most simulated futures end before the horizon, though not by a landslide.' };
-  if (p >= 0.15) return { label: 'Unlikely', tone: 'bad', line: 'The model mostly expects this to end well before the horizon.' };
-  return { label: 'Very unlikely', tone: 'bad', line: 'Almost every simulated future ends this way. Only a narrow path holds.' };
+  if (p >= 0.85) return { label: '幾乎確定', tone: 'good', line: '以這些旋鈕來看，幾乎每一種模擬未來都讓他們繼續在一起。' };
+  if (p >= 0.7) return { label: '很可能', tone: 'good', line: '多數未來站得住。風險是真的，但不是預設結局。' };
+  if (p >= 0.56) return { label: '稍微偏向會', tone: 'warm', line: '比一半多一點——差距小到任何一點變動都會翻盤。' };
+  if (p >= 0.44) return { label: '五五波', tone: 'warm', line: '真的還沒定。任何一個旋鈕往哪邊動，答案就翻。' };
+  if (p >= 0.3) return { label: '稍微偏向不會', tone: 'bad', line: '多數模擬未來會在終點前結束，但不是壓倒性的。' };
+  if (p >= 0.15) return { label: '不太可能', tone: 'bad', line: '模型大致預期這件事會在終點前結束。' };
+  return { label: '幾乎不可能', tone: 'bad', line: '幾乎每一種模擬未來都這樣結束，只剩很窄的一條路還站著。' };
 }
