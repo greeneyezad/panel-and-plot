@@ -1,27 +1,58 @@
-# Panel & Plot
+# Horizon — a future simulator
 
-A no-build HTML5 comic-maker prototype. Generated stories and artwork captions are saved in the browser's IndexedDB database, with a local-storage fallback.
+Horizon is a no-build, browser-only app that simulates thousands of possible
+futures for a relationship, friendship, family bond or business partnership, and
+reports how many of them are still standing at a chosen date.
+
+Ask it the kind of question you would ask a fortune teller, but answer it with a
+model: *John and Jade, married, as of 23 April 2021 — still married in 2031?*
 
 ## Run it
 
-The instant-story mode can run from a local HTML file. The optional AI mode loads Transformers.js and its model from the internet, so serve this folder over localhost or deploy it to a static HTTPS host:
+The app is three static files (`index.html`, `styles.css`, `sim.js`, `app.js`)
+and needs no build step, no dependencies and no backend:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. To use AI without downloading a model, select **Instant random story** in the creator studio. VS Code users can also serve the folder with a static preview extension such as Live Server. The instant-story mode can be tried from `index.html` directly.
+Then open <http://localhost:8000>. Opening `index.html` straight from disk also
+works in most browsers, though ES modules may be blocked by the `file://` origin.
 
-## Free local AI
+## What it does
 
-The story writer uses the public `onnx-community/Qwen2.5-0.5B-Instruct` model through Transformers.js. It downloads quantized weights once (about 0.5 GB) and runs inference locally (WebGPU when available, otherwise WASM). If artwork is included, a second model, `Xenova/vit-gpt2-image-captioning`, captions the image locally (about 0.25 GB of quantized weights). Browser storage, device memory, and generation speed vary. The app asks before downloading the models; no inference API key or paid AI endpoint is used.
+1. **Pick a model.** Marriage, dating, friendship, family or a founder
+   partnership. Each has its own factors, baseline risk and expected rough patch.
+2. **Set the dials.** Eight factors per model (trust, repair, money strain, life
+   load, market demand, …), each from 0 to 100, plus the start date and a horizon
+   of 1–30 years.
+3. **Run it.** 6,000 independent futures are simulated month by month. Every year
+   the dials drift with luck; every month the combined strain sets the chance the
+   situation ends. The result is the share of futures still intact at the horizon.
 
-The runtime and model files are loaded from public CDNs/Hugging Face. The user's prompt and uploaded artwork are not sent to an inference API. Artwork is captioned by the local vision model and its palette is scanned in the browser; this caption is included in story generation and saved with the local story note. The project does not train models or generate bespoke raster illustrations.
+The report shows the headline probability and verdict, a survival curve you can
+scrub, when ending futures tend to end, which single dial would move the answer
+most (with a one-click "try this future"), each dial's effect on the monthly
+risk, and a plausible narrative timeline drawn from the strongest and weakest
+dials.
 
-## Current scope
+Runs are deterministic: the same inputs always produce the same result. A share
+link carries every dial, date, name and seed, and saved runs live in
+`localStorage` in your browser.
 
-- Random, unseeded layouts use the browser's cryptographic random-number generator.
-- The local AI writes a story outline, panel captions, and dialogue; when artwork is provided, an optional local vision model describes it for the story.
-- Comics are printable and can be saved as standalone HTML.
-- Story summaries are kept in the local library and supplied as anti-repeat context. Exact repeated story summaries are rejected; similar stories are still possible, and this is not model training.
-- Google/Apple login, Google Drive, cloud sync, production account security, and raster AI art generation are not configured. Those need OAuth credentials, services, and/or larger models.
+## Honesty note
+
+This is a toy model built for thinking, not a forecast. It knows nothing about
+the people involved beyond the dials you set, it cannot see the future, and it
+can be wrong in both directions. Nothing is uploaded anywhere and no network
+request is made.
+
+## Files
+
+- `index.html` — the shell: setup screen, result screen, copy.
+- `styles.css` — all styling.
+- `sim.js` — the deterministic engine: scenario definitions, Monte Carlo,
+  lever analysis, narrative templates. Pure functions, no DOM.
+- `app.js` — UI wiring, chart rendering, saved runs, share links.
+- `archive/panel-and-plot.html` — the previous app that lived at this path,
+  kept for reference only (it is not served).
